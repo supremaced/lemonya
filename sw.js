@@ -1,7 +1,8 @@
-const V='lem-mxzmufz8',SHELL=['./','content.js?mxzmufz8','img.js?mxzmufz8','manifest.webmanifest','icon-192.png'];
+const V='lem-8e816274',SHELL=["./","content.js?6ae73e57","lessons-1.js?43bfae57","img.js?6ba38668","manifest.webmanifest","icon-192.png"],PIX=["img-0.bin?e3f2ee04"],BIG='lemonya-packs';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lem-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lem-')&&x!==V||x==='lemonya-audio').map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>caches.open(BIG)).then(c=>Promise.all(PIX.map(async p=>{if(!(await c.match(p))){const r=await fetch(p);if(r.ok)return c.put(p,r);}}))).catch(()=>{}));});
+async function big(req,u){const c=await caches.open(BIG),m=await c.match(req);if(m)return m;try{const r=await fetch(req);if(r.ok){const k=r.clone();c.put(req,k).then(async()=>{for(const x of await c.keys()){const y=new URL(x.url);if(y.pathname===u.pathname&&y.search!==u.search)c.delete(x);}}).catch(()=>{});}return r;}catch(e){const o=await c.match(req,{ignoreSearch:true});if(o)return o;throw e;}}
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
-if(u.pathname.includes('/audio/')){e.respondWith(caches.open('lemonya-audio').then(async c=>{const m=await c.match(u.pathname);if(m)return m;const r=await fetch(e.request);if(r.ok)c.put(u.pathname,r.clone());return r;}));return;}
-if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const k=r.clone();caches.open(V).then(c=>c.put('./',k));return r;}).catch(()=>caches.match('./',{ignoreSearch:true})));return;}
+if(/\.bin$|pdf\..*mjs$/.test(u.pathname)){e.respondWith(big(e.request,u));return;}
+if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(V).then(c=>c.put('./',k));}return r;}).catch(()=>caches.match('./',{ignoreSearch:true})));return;}
 e.respondWith(caches.match(e.request).then(m=>m||fetch(e.request)));});

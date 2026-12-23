@@ -1,4 +1,4 @@
-const V='lem-mxzm4oog',SHELL=['./','content.js?mxzm4oog','img.js?mxzm4oog','manifest.webmanifest','icon-192.png'];
+const V='lem-mxzmufz8',SHELL=['./','content.js?mxzmufz8','img.js?mxzmufz8','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('lem-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

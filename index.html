@@ -116,7 +116,7 @@ input,textarea,select{user-select:text}
 @media(max-width:900px){.les:not([data-bar=left]){grid-template-columns:minmax(0,1fr)}.ltop .secs{overflow-x:auto;scrollbar-width:none;min-width:0}#toast{bottom:84px}.app{grid-template-columns:1fr;padding-bottom:64px}.side{position:fixed;inset:auto 0 0;height:auto;border:0;border-top:1px solid var(--line);z-index:10}.side .logo,.side .art,.side .foot{display:none}.side nav{grid-auto-flow:column;grid-auto-columns:minmax(74px,1fr);padding:5px;gap:0;overflow-x:auto;scrollbar-width:none}.street{grid-template-columns:repeat(2,1fr)!important}.lvtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.side nav a{flex-direction:column;gap:2px;font-size:.68rem;padding:5px 2px;text-align:center;line-height:1.1}.main{padding:18px 16px 40px}.cols,.lib,.live{grid-template-columns:1fr}.th{grid-template-columns:auto 1fr}.th .acts{grid-column:1/-1;flex-direction:row}.th .em{width:64px;height:64px}h1{font-size:1.9rem}.hero .hx{padding:20px 20px 0}.hero .scene{height:170px;margin-top:-10px}.hero .t{font-size:3rem}.form{grid-template-columns:1fr}.res{grid-template-columns:1fr;gap:16px}.per li{grid-template-columns:100px 1fr 46px}.exp button{grid-template-columns:1fr auto}.exp button .mut{grid-column:1/-1;order:3}.mrow{grid-template-columns:1fr}.ltop .ib[data-a=full],.szs{display:none}.tools{gap:6px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.edge{display:none}.crit label{grid-template-columns:1fr 110px 16px}.spd input{width:84px}.week{max-height:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{body{background:#fff}.noprint{display:none!important}}
-</style></head><body><script src="content.js?mxzm4oog"></script><script src="img.js?mxzm4oog"></script><script>'use strict';
+</style></head><body><script src="content.js?mxzmufz8"></script><script src="img.js?mxzmufz8"></script><script>'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function el(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild;}
@@ -556,7 +556,7 @@ async function studentPage(root,code){
 /* ---------- private GitHub repository: sync + textbooks ---------- */
 const CL={busy:false,st:'off',t:null,
   cfg:()=>S.cloud||{},ready:()=>!!(S.cloud&&S.cloud.repo&&S.cloud.token),
-  async load(){S.cloud=await DB.get('kv','cloud')||{repo:'supremaced/lemonya-cloud',token:''};},
+  async load(){S.cloud=await DB.get('kv','cloud')||{repo:'',token:''};if(!S.cloud.repo||S.cloud.repo==='supremaced/lemonya-cloud')S.cloud.repo='IINaGiBaToRII/lemonya-cloud';},
   async api(path,o={}){const c=CL.cfg();const r=await fetch(`https://api.github.com/repos/${c.repo}/${path}`,{...o,headers:{Authorization:'Bearer '+c.token,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.headers||{})},cache:'no-store'});return r;},
   state(){return{v:1,...Object.fromEntries(COL.map(c=>[c,S[c]])),set:S.set};},
   merge(R){let ch=false;for(const c of COL){for(const k in R[c]||{}){const a=S[c][k],b=R[c][k];if(!a||(b.u||0)>(a.u||0)){S[c][k]=b;ch=true;}}}if(R.set&&(R.set.u||0)>(S.set.u||0)){S.set=Object.assign({},DEF,R.set);DB.put('kv','set',S.set);ch=true;}if(ch)COL.forEach(c=>DB.put('kv',c,S[c]));return ch;},
